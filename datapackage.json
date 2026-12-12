@@ -1,0 +1,238 @@
+{
+  "name": "uk-frequency-allocations",
+  "title": "UK Frequency Allocation Table: Who Uses Which Radio Frequencies",
+  "description": "How the UK divides the radio spectrum from 8.3 kHz to 450 GHz among services such as mobile, broadcasting, radar, satellites and radio astronomy: 582 frequency bands, 1,522 allocations and the 555 footnotes that qualify them. Most bands are shared: two-thirds have two or more primary services. Below 6 GHz, where most everyday radio lives, fixed links and mobile hold the most primary spectrum. From Ofcom's UK Frequency Allocation Table (July 2026 update).",
+  "status": "enriched",
+  "version": "2026.12.0",
+  "keywords": [
+    "UK frequency allocation table",
+    "UK FAT",
+    "Ofcom spectrum",
+    "radio spectrum allocation",
+    "frequency bands",
+    "ITU Radio Regulations footnotes",
+    "spectrum chart UK",
+    "mobile spectrum",
+    "primary secondary allocation",
+    "radio services"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 (our label). Ofcom publishes the data file with a permissive notice granting free use, copying, modification and redistribution provided its copyright and permission notice are kept; the notice is reproduced in the README and archive/fatMapping.json.",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ofcom, UK Frequency Allocation Table, interactive table data file (fatMapping.json, updated 21 July 2026)",
+      "path": "https://static.ofcom.org.uk/static/spectrum/data/fatMapping.json"
+    },
+    {
+      "title": "Ofcom, UK Frequency Allocation (UKFAT) interactive page",
+      "path": "https://static.ofcom.org.uk/static/spectrum/fat.html"
+    },
+    {
+      "title": "Ofcom, UK Frequency Allocation Table (UK FAT)",
+      "path": "https://www.ofcom.org.uk/spectrum/information/uk-fat"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "path": "data/allocations.csv",
+      "name": "allocations",
+      "title": "Allocations: each frequency band and the services allocated to it",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "allocation_id",
+            "type": "string",
+            "description": "Ofcom's identifier for the band-and-service row."
+          },
+          {
+            "name": "lower_hz",
+            "type": "integer",
+            "description": "Lower edge of the band, hertz."
+          },
+          {
+            "name": "upper_hz",
+            "type": "integer",
+            "description": "Upper edge of the band, hertz."
+          },
+          {
+            "name": "lower",
+            "type": "string",
+            "description": "Lower edge in readable form, e.g. 2.4 GHz."
+          },
+          {
+            "name": "upper",
+            "type": "string",
+            "description": "Upper edge in readable form."
+          },
+          {
+            "name": "service",
+            "type": "string",
+            "description": "Radio service allocated in the band, e.g. Mobile, Broadcasting, Radio Astronomy (Radio Regulations terms, as Ofcom gives them)."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "primary or secondary. A secondary service must not cause harmful interference to, and cannot claim protection from, primary services."
+          }
+        ],
+        "primaryKey": [
+          "allocation_id"
+        ]
+      }
+    },
+    {
+      "path": "data/footnotes.csv",
+      "name": "footnotes",
+      "title": "Footnotes: the conditions and exceptions attached to allocations",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "footnote",
+            "type": "string",
+            "description": "Footnote number: ITU Radio Regulations footnotes are numbered 5.xxx; UK footnotes UKxx."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "ITU Radio Regulations or UK."
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "description": "Footnote text as Ofcom gives it; empty for 32 footnotes where Ofcom's file has no text."
+          }
+        ],
+        "primaryKey": [
+          "footnote"
+        ]
+      }
+    },
+    {
+      "path": "data/allocation-footnotes.csv",
+      "name": "allocation-footnotes",
+      "title": "Which footnotes apply to which allocation",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "allocation_id",
+            "type": "string",
+            "description": "Allocation identifier (allocations.csv)."
+          },
+          {
+            "name": "footnote",
+            "type": "string",
+            "description": "Footnote number (footnotes.csv)."
+          }
+        ],
+        "primaryKey": [
+          "allocation_id",
+          "footnote"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "primary-spectrum-below-6ghz",
+      "title": "Below 6 GHz, fixed links and mobile hold the most primary spectrum in the UK",
+      "description": "Total width of the bands below 6 GHz where each service has a primary allocation, megahertz; top 12 services. Bands are shared, so one band counts for each of its primary services. Ofcom UK Frequency Allocation Table, July 2026.",
+      "resourceName": "allocations",
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.lower_hz)",
+            "as": "lo"
+          },
+          {
+            "calculate": "toNumber(datum.upper_hz)",
+            "as": "hi"
+          },
+          {
+            "filter": "datum.status == 'primary' && datum.lo < 6000000000"
+          },
+          {
+            "calculate": "(min(datum.hi, 6000000000) - datum.lo) / 1000000",
+            "as": "mhz"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "mhz",
+                "as": "total_mhz"
+              }
+            ],
+            "groupby": [
+              "service"
+            ]
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "total_mhz",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 12"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#1f4e79"
+        },
+        "encoding": {
+          "y": {
+            "field": "service",
+            "type": "nominal",
+            "sort": "-x",
+            "title": null
+          },
+          "x": {
+            "field": "total_mhz",
+            "type": "quantitative",
+            "title": "Primary spectrum below 6 GHz, MHz"
+          },
+          "tooltip": [
+            {
+              "field": "service",
+              "title": "Service"
+            },
+            {
+              "field": "total_mhz",
+              "type": "quantitative",
+              "title": "MHz",
+              "format": ",.0f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
