@@ -15,7 +15,7 @@ def human(hz):
     for unit, f in (("GHz", 1e9), ("MHz", 1e6), ("kHz", 1e3)):
         if hz >= f:
             v = hz / f
-            return f"{v:g} {unit}"
+            return f"{v:.10g} {unit}"
     return f"{hz:g} Hz"
 
 
@@ -43,11 +43,21 @@ def code_key(c):
     parts = re.findall(r"\d+|\D+", c)
     return (c.startswith("UK"), [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in parts])
 
+def origin(c):
+    if c.startswith("UK"):
+        return "UK"
+    if c.startswith("EU"):
+        return "European (CEPT)"
+    if re.fullmatch(r"5\.\d+[A-Za-z]*", c):
+        return "ITU Radio Regulations"
+    return "unclassified"
+
+
 with open(root / "data/footnotes.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["footnote", "source", "text"])
     for c in sorted(texts, key=code_key):
-        w.writerow([c, "UK" if c.startswith("UK") else "ITU Radio Regulations", texts[c]])
+        w.writerow([c, origin(c), texts[c]])
 
 with open(root / "data/allocation-footnotes.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")

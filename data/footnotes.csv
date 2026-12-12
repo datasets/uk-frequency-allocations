@@ -1,5 +1,5 @@
 footnote,source,text
-5,ITU Radio Regulations,
+5,unclassified,
 5.54A,ITU Radio Regulations,"Use of the 8.3-11.3 kHz frequency band by stations in the meteorological aids service is limited to passive use only. In the band 9-11.3 kHz, meteorological aids stations shall not claim protection from stations of the radionavigation service submitted for notification to the Bureau prior to 1 January 2013. For sharing between stations of the meteorological aids service and stations in the radionavigation service submitted for notification after this date, the most recent version of Recommendation ITU R RS.1881 should be applied. (WRC 12)"
 5.54B,ITU Radio Regulations,"Additional allocation: in Algeria, Saudi Arabia, Bahrain, Egypt, the United Arab Emirates, the Russian Federation, Iran (Islamic Republic of), Iraq, Kuwait, Lebanon, Morocco, Qatar, the Syrian Arab Republic, Sudan and Tunisia, the frequency band 8.3-9 kHz is also allocated to the radionavigation, fixed and mobile services on a primary basis. (WRC 15)"
 5.54C,ITU Radio Regulations,"Additional allocation: in China, the frequency band 8.3-9 kHz is also allocated to the maritime radionavigation and maritime mobile services on a primary basis. (WRC 12)"
@@ -385,10 +385,10 @@ footnote,source,text
 5.563AA,ITU Radio Regulations,
 5.563B,ITU Radio Regulations,The band 237.9-238 GHz is also allocated to the Earth exploration-satellite service (active) and the space research service (active) for spaceborne cloud radars only. (WRC 2000)
 5.564A,ITU Radio Regulations,"For the operation of fixed and land mobile service applications in frequency bands in the range 275-450 GHz: The frequency bands 275-296 GHz, 306-313 GHz, 318-333 GHz and 356-450 GHz are identified for use by administrations for the implementation of land mobile and fixed service applications, where no specific conditions are necessary to protect Earth exploration-satellite service (passive) applications. The frequency bands 296-306 GHz, 313-318 GHz and 333-356 GHz may only be used by fixed and land mobile service applications when specific conditions to ensure the protection of Earth exploration-satellite service (passive) applications are determined in accordance with Resolution 731 (Rev.WRC-19). In those portions of the frequency range 275-450 GHz where radio astronomy applications are used, specific conditions (e.g. minimum separation distances and/or avoidance angles) may be necessary to ensure protection of radio astronomy sites from land mobile and/or fixed service applications, on a case-by-case basis in accordance with Resolution 731 (Rev.WRC-19). The use of the above-mentioned frequency bands by land mobile and fixed service applications does not preclude use by, and does not establish priority over, any other applications of radio services in the range of 275-450 GHz. (WRC 19)"
-5.B7(C)3,ITU Radio Regulations,
-295A,ITU Radio Regulations,
-510A,ITU Radio Regulations,
-EU19,ITU Radio Regulations,Not used
+5.B7(C)3,unclassified,
+295A,unclassified,
+510A,unclassified,
+EU19,European (CEPT),Not used
 UK1,UK,Not used
 UK1.1,UK,"Responsibility for assigning frequencies to this Allocation rests with Ofcom. Frequencies in this Allocation are exclusively assigned for civilian use. Exceptionally, Ofcom may agree to the use of these frequencies for military purposes with the Ministry of Defence."
 UK1.1.1,UK,Responsibility for assigning frequencies to this Allocation rests with Ofcom. Frequencies in this Allocation are exclusively assigned for civilian use. Ofcom coordinates assignments with the Ministry of Defence. Further information can be found in the document “Frequency sharing arrangements between civil and military services”.

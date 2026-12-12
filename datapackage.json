@@ -1,7 +1,7 @@
 {
   "name": "uk-frequency-allocations",
-  "title": "UK Frequency Allocation Table: Who Uses Which Radio Frequencies",
-  "description": "How the UK divides the radio spectrum from 8.3 kHz to 450 GHz among services such as mobile, broadcasting, radar, satellites and radio astronomy: 582 frequency bands, 1,522 allocations and the 555 footnotes that qualify them. Most bands are shared: two-thirds have two or more primary services. Below 6 GHz, where most everyday radio lives, fixed links and mobile hold the most primary spectrum. From Ofcom's UK Frequency Allocation Table (July 2026 update).",
+  "title": "UK Frequency Allocation Table: Radio Spectrum Allocations by Service",
+  "description": "How the UK allocates the radio spectrum from 8.3 kHz to 450 GHz to services such as mobile, broadcasting, radar, satellites and radio astronomy: 582 frequency bands, 1,522 allocations and the 555 footnotes that qualify them. Most bands are shared: two-thirds have two or more primary services. Below 6 GHz, fixed links and mobile have the most primary allocations by width. From Ofcom's UK Frequency Allocation Table (July 2026 update).",
   "status": "enriched",
   "version": "2026.12.0",
   "keywords": [
@@ -19,7 +19,7 @@
   "licenses": [
     {
       "name": "CC-BY-4.0",
-      "title": "Creative Commons Attribution 4.0 (our label). Ofcom publishes the data file with a permissive notice granting free use, copying, modification and redistribution provided its copyright and permission notice are kept; the notice is reproduced in the README and archive/fatMapping.json.",
+      "title": "Creative Commons Attribution 4.0 for our converted tables. Ofcom's data file carries a permission notice allowing use, copying, modification, publication, distribution and sublicensing provided the copyright and permission notice is kept; it is reproduced in the README and archive/fatMapping.json and applies to copies.",
       "path": "https://creativecommons.org/licenses/by/4.0/"
     }
   ],
@@ -53,7 +53,7 @@
           {
             "name": "allocation_id",
             "type": "string",
-            "description": "Ofcom's identifier for the band-and-service row."
+            "description": "Ofcom's identifier for the allocation entry (band and service)."
           },
           {
             "name": "lower_hz",
@@ -83,7 +83,7 @@
           {
             "name": "status",
             "type": "string",
-            "description": "primary or secondary. A secondary service must not cause harmful interference to, and cannot claim protection from, primary services."
+            "description": "primary or secondary. A secondary service must not cause harmful interference to primary services and cannot claim protection from them (ITU Radio Regulations 5.28-5.31)."
           }
         ],
         "primaryKey": [
@@ -102,12 +102,12 @@
           {
             "name": "footnote",
             "type": "string",
-            "description": "Footnote number: ITU Radio Regulations footnotes are numbered 5.xxx; UK footnotes UKxx."
+            "description": "Footnote identifier: ITU Radio Regulations footnotes are 5.xxx, UK footnotes UKxx; a few follow neither pattern (e.g. EU19, 295A)."
           },
           {
             "name": "source",
             "type": "string",
-            "description": "ITU Radio Regulations or UK."
+            "description": "Origin inferred from the identifier: ITU Radio Regulations, UK, European (CEPT) or unclassified."
           },
           {
             "name": "text",
@@ -149,8 +149,8 @@
   "views": [
     {
       "name": "primary-spectrum-below-6ghz",
-      "title": "Below 6 GHz, fixed links and mobile hold the most primary spectrum in the UK",
-      "description": "Total width of the bands below 6 GHz where each service has a primary allocation, megahertz; top 12 services. Bands are shared, so one band counts for each of its primary services. Ofcom UK Frequency Allocation Table, July 2026.",
+      "title": "Below 6 GHz, fixed links and mobile have the most primary allocations in the UK",
+      "description": "Summed width of primary allocation entries below 6 GHz, by service, megahertz; top 12. Shared bands count once for each service. Ofcom UK Frequency Allocation Table, July 2026.",
       "resourceName": "allocations",
       "specType": "vega-lite",
       "spec": {
