@@ -1,7 +1,7 @@
 {
   "name": "uk-frequency-allocations",
   "title": "UK Frequency Allocation Table: Radio Spectrum Allocations by Service",
-  "description": "How the UK allocates the radio spectrum from 8.3 kHz to 450 GHz to services such as mobile, broadcasting, radar, satellites and radio astronomy: 582 frequency bands, 1,522 allocations and the 555 footnotes that qualify them. Most bands are shared: two-thirds have two or more primary services. Below 6 GHz, fixed links and mobile have the most primary allocations by width. From Ofcom's UK Frequency Allocation Table (July 2026 update).",
+  "description": "Two-thirds of the UK's 582 radio frequency bands are shared between two or more primary services; below 6 GHz, fixed links and mobile have the most primary allocations by width. How the UK allocates the radio spectrum from 8.3 kHz to 450 GHz to services such as mobile, broadcasting, radar, satellites and radio astronomy: 582 bands, 1,522 allocations and the 555 footnotes that qualify them, from Ofcom's UK Frequency Allocation Table (July 2026 update).",
   "status": "enriched",
   "version": "2026.12.0",
   "keywords": [
@@ -205,7 +205,7 @@
         ],
         "mark": {
           "type": "bar",
-          "color": "#1f4e79"
+          "color": "#111827"
         },
         "encoding": {
           "y": {
